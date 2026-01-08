@@ -1,0 +1,33 @@
+{
+  "name": "@curicuflow/agents",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@curicuflow/db": "workspace:*",
+    "@curicuflow/i18n": "workspace:*",
+    "@curicuflow/llm-providers": "workspace:*",
+    "@curicuflow/mcp-servers": "workspace:*",
+    "@curicuflow/memory": "workspace:*",
+    "@curicuflow/rag": "workspace:*",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/uuid": "^9.0.0",
+    "typescript": "^5.3.0"
+  }
+}

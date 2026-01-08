@@ -1,0 +1,145 @@
+{
+  "common": {
+    "appName": "CuricuFlow",
+    "tagline": "Your AI-powered job search assistant",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "submit": "Submit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "nav": {
+    "home": "Home",
+    "profile": "My Profile",
+    "jobs": "Job Offers",
+    "applications": "My Applications",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "home": {
+    "hero": {
+      "title": "Land your next job with AI",
+      "subtitle": "CuricuFlow analyzes your profile and generates personalized applications that make a difference.",
+      "cta": "Get Started"
+    },
+    "features": {
+      "title": "How it works",
+      "analysis": {
+        "title": "Profile Analysis",
+        "description": "Our AI analyzes your CV and identifies your key skills."
+      },
+      "matching": {
+        "title": "Smart Matching",
+        "description": "Find job offers that truly match your profile."
+      },
+      "generation": {
+        "title": "Custom Documents",
+        "description": "Generate CVs and cover letters tailored to each offer."
+      }
+    }
+  },
+  "profile": {
+    "title": "My Profile",
+    "subtitle": "Upload your CV to get started",
+    "upload": {
+      "title": "Upload CV",
+      "description": "Accepted formats: PDF, DOCX, TXT",
+      "button": "Choose file",
+      "or": "or",
+      "paste": "Paste your CV content"
+    },
+    "analysis": {
+      "title": "Analysis in progress",
+      "description": "Our AI is analyzing your profile...",
+      "complete": "Analysis complete",
+      "skills": "Identified skills",
+      "experience": "Experience",
+      "education": "Education",
+      "strengths": "Strengths",
+      "improvements": "Areas for improvement"
+    },
+    "empty": {
+      "title": "No profile",
+      "description": "Upload your CV to create your profile."
+    }
+  },
+  "jobs": {
+    "title": "Job Offers",
+    "subtitle": "Manage your offers and find the best matches",
+    "add": {
+      "title": "Add Job Offer",
+      "description": "Paste a job offer description",
+      "fields": {
+        "title": "Job Title",
+        "company": "Company",
+        "location": "Location",
+        "description": "Job Description",
+        "url": "Source URL (optional)"
+      },
+      "button": "Add Offer"
+    },
+    "list": {
+      "empty": "No saved offers",
+      "emptyDescription": "Add job offers to start analyzing them."
+    },
+    "match": {
+      "title": "Match",
+      "button": "Analyze Match",
+      "score": "Match Score",
+      "matching": "Matching Skills",
+      "missing": "Missing Skills",
+      "recommendation": "Recommendation"
+    }
+  },
+  "applications": {
+    "title": "My Applications",
+    "subtitle": "Track your applications and generate documents",
+    "generate": {
+      "title": "Generate Application",
+      "selectJob": "Select a job offer",
+      "documents": "Documents to generate",
+      "cv": "Adapted CV",
+      "coverLetter": "Cover Letter",
+      "instructions": "Custom instructions (optional)",
+      "button": "Generate Documents"
+    },
+    "status": {
+      "draft": "Draft",
+      "generated": "Generated",
+      "sent": "Sent",
+      "interview": "Interview",
+      "rejected": "Rejected",
+      "accepted": "Accepted"
+    },
+    "outcome": {
+      "title": "Record Outcome",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "interview": "Got Interview",
+      "noResponse": "No Response",
+      "feedback": "Feedback (optional)"
+    },
+    "empty": {
+      "title": "No applications",
+      "description": "Generate your first application for a job."
+    }
+  },
+  "errors": {
+    "network": "Server connection error",
+    "unauthorized": "Please log in",
+    "notFound": "Page not found",
+    "serverError": "Server error, please try again"
+  },
+  "footer": {
+    "madeWith": "Made with",
+    "by": "by the CuricuFlow team",
+    "copyright": "© 2024 CuricuFlow. All rights reserved."
+  }
+}

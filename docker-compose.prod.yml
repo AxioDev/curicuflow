@@ -1,0 +1,101 @@
+services:
+  # PostgreSQL with pgvector
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: curicuflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-curicuflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-curicuflow}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curicuflow -d curicuflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - curicuflow-network
+
+  # API Backend
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: curicuflow-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      API_PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-curicuflow}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-curicuflow}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      DEFAULT_LOCALE: ${DEFAULT_LOCALE:-fr-FR}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://curicuflow.projets.work}
+      API_SECRET: ${API_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.curicuflow-api.rule=Host(`curicuflow.projets.work`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.curicuflow-api.entrypoints=http"
+      - "traefik.http.routers.curicuflow-api.priority=100"
+      - "traefik.http.routers.curicuflow-api-https.rule=Host(`curicuflow.projets.work`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.curicuflow-api-https.entrypoints=https"
+      - "traefik.http.routers.curicuflow-api-https.tls=true"
+      - "traefik.http.routers.curicuflow-api-https.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.curicuflow-api-https.priority=100"
+      - "traefik.http.services.curicuflow-api.loadbalancer.server.port=3001"
+      # Health check route
+      - "traefik.http.routers.curicuflow-health.rule=Host(`curicuflow.projets.work`) && Path(`/health`)"
+      - "traefik.http.routers.curicuflow-health.entrypoints=http"
+      - "traefik.http.routers.curicuflow-health.priority=200"
+      - "traefik.http.routers.curicuflow-health.service=curicuflow-api"
+      - "traefik.http.routers.curicuflow-health-https.rule=Host(`curicuflow.projets.work`) && Path(`/health`)"
+      - "traefik.http.routers.curicuflow-health-https.entrypoints=https"
+      - "traefik.http.routers.curicuflow-health-https.tls=true"
+      - "traefik.http.routers.curicuflow-health-https.priority=200"
+      - "traefik.http.routers.curicuflow-health-https.service=curicuflow-api"
+    networks:
+      - curicuflow-network
+      - coolify
+
+  # Web Frontend with Traefik labels
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://curicuflow.projets.work/api}
+    container_name: curicuflow-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+    depends_on:
+      - api
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.curicuflow.rule=Host(`curicuflow.projets.work`)"
+      - "traefik.http.routers.curicuflow.entrypoints=http"
+      - "traefik.http.routers.curicuflow.priority=1"
+      - "traefik.http.routers.curicuflow-https.rule=Host(`curicuflow.projets.work`)"
+      - "traefik.http.routers.curicuflow-https.entrypoints=https"
+      - "traefik.http.routers.curicuflow-https.tls=true"
+      - "traefik.http.routers.curicuflow-https.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.curicuflow-https.priority=1"
+      - "traefik.http.services.curicuflow.loadbalancer.server.port=3000"
+    networks:
+      - curicuflow-network
+      - coolify
+
+networks:
+  curicuflow-network:
+    driver: bridge
+  coolify:
+    external: true
+
+volumes:
+  postgres_data:

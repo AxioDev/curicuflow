@@ -1,0 +1,145 @@
+{
+  "common": {
+    "appName": "CuricuFlow",
+    "tagline": "Votre assistant de recherche d'emploi propulsé par l'IA",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "retry": "Réessayer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "create": "Créer",
+    "submit": "Soumettre",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent"
+  },
+  "nav": {
+    "home": "Accueil",
+    "profile": "Mon Profil",
+    "jobs": "Offres d'emploi",
+    "applications": "Mes Candidatures",
+    "settings": "Paramètres",
+    "logout": "Déconnexion"
+  },
+  "home": {
+    "hero": {
+      "title": "Décrochez votre prochain emploi avec l'IA",
+      "subtitle": "CuricuFlow analyse votre profil et génère des candidatures personnalisées qui font la différence.",
+      "cta": "Commencer maintenant"
+    },
+    "features": {
+      "title": "Comment ça marche",
+      "analysis": {
+        "title": "Analyse de profil",
+        "description": "Notre IA analyse votre CV et identifie vos compétences clés."
+      },
+      "matching": {
+        "title": "Correspondance intelligente",
+        "description": "Trouvez les offres qui correspondent vraiment à votre profil."
+      },
+      "generation": {
+        "title": "Documents personnalisés",
+        "description": "Générez des CV et lettres de motivation adaptés à chaque offre."
+      }
+    }
+  },
+  "profile": {
+    "title": "Mon Profil",
+    "subtitle": "Téléchargez votre CV pour commencer",
+    "upload": {
+      "title": "Télécharger un CV",
+      "description": "Formats acceptés: PDF, DOCX, TXT",
+      "button": "Choisir un fichier",
+      "or": "ou",
+      "paste": "Collez le contenu de votre CV"
+    },
+    "analysis": {
+      "title": "Analyse en cours",
+      "description": "Notre IA analyse votre profil...",
+      "complete": "Analyse terminée",
+      "skills": "Compétences identifiées",
+      "experience": "Expérience",
+      "education": "Formation",
+      "strengths": "Points forts",
+      "improvements": "Axes d'amélioration"
+    },
+    "empty": {
+      "title": "Aucun profil",
+      "description": "Téléchargez votre CV pour créer votre profil."
+    }
+  },
+  "jobs": {
+    "title": "Offres d'emploi",
+    "subtitle": "Gérez vos offres et trouvez les meilleures correspondances",
+    "add": {
+      "title": "Ajouter une offre",
+      "description": "Collez le contenu d'une offre d'emploi",
+      "fields": {
+        "title": "Titre du poste",
+        "company": "Entreprise",
+        "location": "Lieu",
+        "description": "Description du poste",
+        "url": "URL source (optionnel)"
+      },
+      "button": "Ajouter l'offre"
+    },
+    "list": {
+      "empty": "Aucune offre enregistrée",
+      "emptyDescription": "Ajoutez des offres pour commencer à les analyser."
+    },
+    "match": {
+      "title": "Correspondance",
+      "button": "Analyser la correspondance",
+      "score": "Score de correspondance",
+      "matching": "Compétences correspondantes",
+      "missing": "Compétences manquantes",
+      "recommendation": "Recommandation"
+    }
+  },
+  "applications": {
+    "title": "Mes Candidatures",
+    "subtitle": "Suivez vos candidatures et générez des documents",
+    "generate": {
+      "title": "Générer une candidature",
+      "selectJob": "Sélectionnez une offre",
+      "documents": "Documents à générer",
+      "cv": "CV adapté",
+      "coverLetter": "Lettre de motivation",
+      "instructions": "Instructions personnalisées (optionnel)",
+      "button": "Générer les documents"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "generated": "Générée",
+      "sent": "Envoyée",
+      "interview": "Entretien",
+      "rejected": "Refusée",
+      "accepted": "Acceptée"
+    },
+    "outcome": {
+      "title": "Enregistrer le résultat",
+      "accepted": "Acceptée",
+      "rejected": "Refusée",
+      "interview": "Entretien obtenu",
+      "noResponse": "Sans réponse",
+      "feedback": "Retour (optionnel)"
+    },
+    "empty": {
+      "title": "Aucune candidature",
+      "description": "Générez votre première candidature pour un poste."
+    }
+  },
+  "errors": {
+    "network": "Erreur de connexion au serveur",
+    "unauthorized": "Veuillez vous connecter",
+    "notFound": "Page non trouvée",
+    "serverError": "Erreur serveur, veuillez réessayer"
+  },
+  "footer": {
+    "madeWith": "Fait avec",
+    "by": "par l'équipe CuricuFlow",
+    "copyright": "© 2024 CuricuFlow. Tous droits réservés."
+  }
+}
