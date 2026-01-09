@@ -29,7 +29,7 @@ services:
     environment:
       NODE_ENV: production
       API_PORT: 3001
-      DATABASE_URL: postgresql://${POSTGRES_USER:-curicuflow}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-curicuflow}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-curicuflow}:${POSTGRES_PASSWORD}@curicuflow-db:5432/${POSTGRES_DB:-curicuflow}
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
       DEFAULT_LOCALE: ${DEFAULT_LOCALE:-fr-FR}
