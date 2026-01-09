@@ -21,7 +21,40 @@
     "jobs": "Offres d'emploi",
     "applications": "Mes Candidatures",
     "settings": "Paramètres",
+    "login": "Connexion",
+    "register": "Inscription",
     "logout": "Déconnexion"
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Connectez-vous à votre compte",
+      "email": "Email",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "noAccount": "Pas encore de compte ?",
+      "register": "Créer un compte",
+      "forgotPassword": "Mot de passe oublié ?"
+    },
+    "register": {
+      "title": "Créer un compte",
+      "subtitle": "Rejoignez CuricuFlow gratuitement",
+      "name": "Nom (optionnel)",
+      "email": "Email",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "submit": "S'inscrire",
+      "hasAccount": "Déjà un compte ?",
+      "login": "Se connecter",
+      "passwordHint": "Minimum 8 caractères"
+    },
+    "errors": {
+      "invalidCredentials": "Email ou mot de passe incorrect",
+      "emailExists": "Un compte existe déjà avec cet email",
+      "passwordMismatch": "Les mots de passe ne correspondent pas",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères",
+      "genericError": "Une erreur est survenue, veuillez réessayer"
+    }
   },
   "home": {
     "hero": {

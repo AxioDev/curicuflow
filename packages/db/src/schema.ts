@@ -55,9 +55,11 @@ export const applicationStatusEnum = pgEnum('application_status', [
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
   email: varchar('email', { length: 255 }).notNull().unique(),
+  passwordHash: varchar('password_hash', { length: 255 }),
   name: varchar('name', { length: 255 }),
   preferredLocale: localeEnum('preferred_locale').default('fr-FR').notNull(),
   apiKey: varchar('api_key', { length: 64 }).unique(),
+  emailVerified: boolean('email_verified').default(false).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 }, (table) => ({

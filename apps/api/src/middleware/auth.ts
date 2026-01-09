@@ -1,12 +1,24 @@
 import type { Request, Response, NextFunction } from 'express';
+import jwt from 'jsonwebtoken';
 import { getDb, users, eq } from '@curicuflow/db';
 
-/**
- * Extended request with user information
- */
+const JWT_SECRET = process.env.API_SECRET || 'dev-secret-change-in-production';
+
+interface JWTPayload {
+  userId: string;
+  email: string;
+}
+
+// Extend Express Request type
 declare global {
   namespace Express {
     interface Request {
+      user?: {
+        id: string;
+        email: string;
+        name: string | null;
+        preferredLocale: 'fr-FR' | 'en-US';
+      };
       userId?: string;
       userEmail?: string;
     }
@@ -14,95 +26,128 @@ declare global {
 }
 
 /**
- * Simple API key authentication middleware
- *
- * For MVP, we use a simple API key approach.
- * Header: Authorization: Bearer <api_key>
+ * JWT Authentication middleware
+ * Verifies Bearer token and attaches user to request
  */
-export async function authMiddleware(
+export async function requireAuth(
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> {
-  const authHeader = req.headers.authorization;
+  try {
+    const authHeader = req.headers.authorization;
 
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    res.status(401).json({
-      error: {
-        code: 'UNAUTHORIZED',
-        message: req.locale === 'fr-FR'
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      res.status(401).json({
+        success: false,
+        error: req.locale === 'fr-FR'
           ? 'Authentification requise'
           : 'Authentication required',
-      },
-    });
-    return;
-  }
-
-  const apiKey = authHeader.substring(7);
-
-  try {
-    const db = getDb();
-    const [user] = await db
-      .select({ id: users.id, email: users.email })
-      .from(users)
-      .where(eq(users.apiKey, apiKey));
-
-    if (!user) {
-      res.status(401).json({
-        error: {
-          code: 'INVALID_API_KEY',
-          message: req.locale === 'fr-FR'
-            ? 'Clé API invalide'
-            : 'Invalid API key',
-        },
       });
       return;
     }
 
-    req.userId = user.id;
-    req.userEmail = user.email;
-    next();
+    const token = authHeader.split(' ')[1];
+
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET) as JWTPayload;
+
+      // Get user from database
+      const db = getDb();
+      const [user] = await db.select({
+        id: users.id,
+        email: users.email,
+        name: users.name,
+        preferredLocale: users.preferredLocale,
+      })
+        .from(users)
+        .where(eq(users.id, decoded.userId))
+        .limit(1);
+
+      if (!user) {
+        res.status(401).json({
+          success: false,
+          error: req.locale === 'fr-FR'
+            ? 'Utilisateur non trouvé'
+            : 'User not found',
+        });
+        return;
+      }
+
+      // Attach user to request (both formats for compatibility)
+      req.user = user;
+      req.userId = user.id;
+      req.userEmail = user.email;
+      next();
+    } catch (jwtError) {
+      res.status(401).json({
+        success: false,
+        error: req.locale === 'fr-FR'
+          ? 'Token invalide ou expiré'
+          : 'Invalid or expired token',
+      });
+      return;
+    }
   } catch (error) {
-    console.error('Auth error:', error);
+    console.error('Auth middleware error:', error);
     res.status(500).json({
-      error: {
-        code: 'AUTH_ERROR',
-        message: req.locale === 'fr-FR'
-          ? 'Erreur d\'authentification'
-          : 'Authentication error',
-      },
+      success: false,
+      error: req.locale === 'fr-FR'
+        ? 'Erreur d\'authentification'
+        : 'Authentication error',
     });
   }
 }
 
 /**
- * Optional auth middleware - doesn't fail if no auth provided
+ * Optional auth middleware
+ * Attaches user if token is present, but doesn't require it
  */
-export async function optionalAuthMiddleware(
+export async function optionalAuth(
   req: Request,
-  _res: Response,
+  res: Response,
   next: NextFunction
 ): Promise<void> {
-  const authHeader = req.headers.authorization;
+  try {
+    const authHeader = req.headers.authorization;
 
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const apiKey = authHeader.substring(7);
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      next();
+      return;
+    }
+
+    const token = authHeader.split(' ')[1];
 
     try {
+      const decoded = jwt.verify(token, JWT_SECRET) as JWTPayload;
+
       const db = getDb();
-      const [user] = await db
-        .select({ id: users.id, email: users.email })
+      const [user] = await db.select({
+        id: users.id,
+        email: users.email,
+        name: users.name,
+        preferredLocale: users.preferredLocale,
+      })
         .from(users)
-        .where(eq(users.apiKey, apiKey));
+        .where(eq(users.id, decoded.userId))
+        .limit(1);
 
       if (user) {
+        req.user = user;
         req.userId = user.id;
         req.userEmail = user.email;
       }
     } catch {
-      // Ignore errors in optional auth
+      // Invalid token, but optional so continue
     }
-  }
 
-  next();
+    next();
+  } catch (error) {
+    console.error('Optional auth error:', error);
+    next();
+  }
 }
+
+// Backward compatibility aliases
+export const authMiddleware = requireAuth;
+export const optionalAuthMiddleware = optionalAuth;

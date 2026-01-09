@@ -21,7 +21,40 @@
     "jobs": "Job Offers",
     "applications": "My Applications",
     "settings": "Settings",
+    "login": "Login",
+    "register": "Register",
     "logout": "Logout"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Sign in to your account",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "noAccount": "Don't have an account?",
+      "register": "Create account",
+      "forgotPassword": "Forgot password?"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join CuricuFlow for free",
+      "name": "Name (optional)",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Sign Up",
+      "hasAccount": "Already have an account?",
+      "login": "Sign in",
+      "passwordHint": "Minimum 8 characters"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password",
+      "emailExists": "An account already exists with this email",
+      "passwordMismatch": "Passwords don't match",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "genericError": "An error occurred, please try again"
+    }
   },
   "home": {
     "hero": {

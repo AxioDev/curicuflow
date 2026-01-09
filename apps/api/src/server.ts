@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { localeMiddleware } from './middleware/locale.js';
+import { authRouter } from './routes/auth.js';
 import profilesRouter from './routes/profiles.js';
 import jobsRouter from './routes/jobs.js';
 import applicationsRouter from './routes/applications.js';
@@ -59,6 +60,7 @@ app.get('/api', (req, res) => {
       : 'AI-powered job search assistant API',
     locale: req.locale,
     endpoints: {
+      auth: '/api/auth',
       profiles: '/api/profiles',
       jobs: '/api/jobs',
       applications: '/api/applications',
@@ -70,6 +72,7 @@ app.get('/api', (req, res) => {
 });
 
 // Routes
+app.use('/api/auth', authRouter);
 app.use('/api/profiles', profilesRouter);
 app.use('/api/jobs', jobsRouter);
 app.use('/api/applications', applicationsRouter);
@@ -113,6 +116,7 @@ app.listen(PORT, () => {
 ║   Endpoints:                                               ║
 ║   • GET  /health              - Health check               ║
 ║   • GET  /api                 - API info                   ║
+║   • *    /api/auth            - Authentication             ║
 ║   • *    /api/profiles        - Profile management         ║
 ║   • *    /api/jobs            - Job management             ║
 ║   • *    /api/applications    - Application management     ║

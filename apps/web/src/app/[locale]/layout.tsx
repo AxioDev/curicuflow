@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales, type Locale } from '@/i18n';
+import { AuthProvider } from '@/contexts/AuthContext';
 import '../globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -53,7 +54,9 @@ export default async function LocaleLayout({
     <html lang={locale} className={inter.className}>
       <body className="min-h-screen bg-gray-50">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthProvider>
+            {children}
+          </AuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

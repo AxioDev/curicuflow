@@ -45,9 +45,11 @@ END $$;
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255),
     name VARCHAR(255),
     preferred_locale locale NOT NULL DEFAULT 'fr-FR',
     api_key VARCHAR(64) UNIQUE,
+    email_verified BOOLEAN NOT NULL DEFAULT false,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

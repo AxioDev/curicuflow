@@ -3,10 +3,12 @@
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function HomePage() {
   const t = useTranslations();
   const { locale } = useParams();
+  const { user, isAuthenticated, logout } = useAuth();
 
   return (
     <div className="min-h-screen">
@@ -20,24 +22,52 @@ export default function HomePage() {
               </span>
             </div>
             <div className="flex items-center space-x-4">
-              <Link
-                href={`/${locale}/profile`}
-                className="text-gray-600 hover:text-gray-900"
-              >
-                {t('nav.profile')}
-              </Link>
-              <Link
-                href={`/${locale}/jobs`}
-                className="text-gray-600 hover:text-gray-900"
-              >
-                {t('nav.jobs')}
-              </Link>
-              <Link
-                href={`/${locale}/applications`}
-                className="text-gray-600 hover:text-gray-900"
-              >
-                {t('nav.applications')}
-              </Link>
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    href={`/${locale}/profile`}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    {t('nav.profile')}
+                  </Link>
+                  <Link
+                    href={`/${locale}/jobs`}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    {t('nav.jobs')}
+                  </Link>
+                  <Link
+                    href={`/${locale}/applications`}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    {t('nav.applications')}
+                  </Link>
+                  <span className="text-gray-500 text-sm">
+                    {user?.name || user?.email}
+                  </span>
+                  <button
+                    onClick={logout}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    {t('nav.logout')}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href={`/${locale}/login`}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    {t('nav.login')}
+                  </Link>
+                  <Link
+                    href={`/${locale}/register`}
+                    className="btn-primary text-sm px-4 py-2"
+                  >
+                    {t('nav.register')}
+                  </Link>
+                </>
+              )}
               {/* Language switcher */}
               <div className="border-l pl-4 ml-4">
                 <Link
@@ -69,7 +99,7 @@ export default function HomePage() {
               {t('home.hero.subtitle')}
             </p>
             <Link
-              href={`/${locale}/profile`}
+              href={isAuthenticated ? `/${locale}/profile` : `/${locale}/register`}
               className="btn-primary text-lg px-8 py-3"
             >
               {t('home.hero.cta')}
