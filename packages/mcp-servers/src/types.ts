@@ -76,8 +76,7 @@ export interface ManualEntry {
 export interface NormalizedSkill {
   name: string;
   category: 'technical' | 'soft' | 'domain' | 'tool' | 'language';
-  level?: 'beginner' | 'intermediate' | 'advanced' | 'expert';
-  yearsOfExperience?: number;
+  level: 'beginner' | 'intermediate' | 'advanced' | 'expert';
   sourceText: string;
   confidence: number;
 }
@@ -88,12 +87,8 @@ export interface NormalizedSkill {
 export interface NormalizedExperience {
   title: string;
   company: string;
-  startDate?: string;
-  endDate?: string;
-  isCurrent: boolean;
+  duration: string;
   description: string;
-  achievements: string[];
-  skillsUsed: string[];
   sourceText: string;
   confidence: number;
 }
@@ -105,7 +100,7 @@ export interface NormalizedEducation {
   degree: string;
   field: string;
   institution: string;
-  graduationDate?: string;
+  year: string;
   sourceText: string;
   confidence: number;
 }

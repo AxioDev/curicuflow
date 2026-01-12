@@ -35,6 +35,7 @@ services:
       DEFAULT_LOCALE: ${DEFAULT_LOCALE:-fr-FR}
       CORS_ORIGIN: ${CORS_ORIGIN:-https://curicuflow.projets.work}
       API_SECRET: ${API_SECRET}
+      PROMPTS_TEMPLATES_DIR: /app/packages/prompts/templates
     depends_on:
       postgres:
         condition: service_healthy

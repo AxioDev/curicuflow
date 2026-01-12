@@ -23,7 +23,7 @@ router.get('/', async (req, res) => {
       .where(eq(applications.userId, req.userId!))
       .orderBy(desc(applications.createdAt));
 
-    res.json({ data: userApplications });
+    res.json({ success: true, data: { applications: userApplications } });
   } catch (error) {
     console.error('List applications error:', error);
     res.status(500).json({
@@ -149,7 +149,8 @@ router.post('/generate', async (req, res) => {
     );
 
     res.status(201).json({
-      data: result,
+      success: true,
+      data: { application: result },
       message: req.locale === 'fr-FR'
         ? 'Documents générés avec succès'
         : 'Documents generated successfully',

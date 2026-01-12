@@ -23,7 +23,7 @@ router.get('/', async (req, res) => {
       .where(eq(jobs.userId, req.userId!))
       .orderBy(desc(jobs.createdAt));
 
-    res.json({ data: userJobs });
+    res.json({ success: true, data: { jobs: userJobs } });
   } catch (error) {
     console.error('List jobs error:', error);
     res.status(500).json({
@@ -77,7 +77,8 @@ router.post('/', async (req, res) => {
       .returning();
 
     res.status(201).json({
-      data: newJob,
+      success: true,
+      data: { job: newJob },
       message: req.locale === 'fr-FR'
         ? 'Offre ajoutée'
         : 'Job added',

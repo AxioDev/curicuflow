@@ -12,6 +12,9 @@ import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@curicuflow/i18n';
 const app = express();
 const PORT = process.env.API_PORT ?? 3001;
 
+// Trust proxy (required when behind reverse proxy like Traefik/nginx)
+app.set('trust proxy', 1);
+
 // Security middleware
 app.use(helmet());
 app.use(cors({
